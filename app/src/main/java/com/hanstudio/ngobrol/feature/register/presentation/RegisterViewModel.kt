@@ -30,4 +30,10 @@ class RegisterViewModel: ViewModel() {
             it.copy(password = password)
         }
     }
+
+    fun onCheckedChange(e: Boolean){
+        _uiState.update {
+            it.copy(isChecked = e)
+        }
+    }
 }

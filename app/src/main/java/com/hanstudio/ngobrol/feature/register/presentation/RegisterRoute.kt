@@ -15,6 +15,7 @@ fun RegisterRoute(
         state = state,
         onFullnameChanged = viewModel::onFullnameChanged,
         onEmailChanged = viewModel::onEmailChanged,
-        onPasswordChanged = viewModel::onPasswordChanged
+        onPasswordChanged = viewModel::onPasswordChanged,
+        onCheckedChanged = viewModel::onCheckedChange
     )
 }
