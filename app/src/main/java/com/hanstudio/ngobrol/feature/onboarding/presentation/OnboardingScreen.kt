@@ -4,14 +4,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -51,40 +52,50 @@ fun OnboardingScreen() {
     val pagerState = rememberPagerState(pageCount = {pages.size})
     val coroutineScope = rememberCoroutineScope()
     val isLastPage = pagerState.currentPage == pages.lastIndex
+    val scrollState = rememberScrollState()
 
     Column(
-        verticalArrangement = Arrangement.Top,
-        horizontalAlignment = Alignment.Start,
         modifier = Modifier
-            .fillMaxWidth()
             .background(MaterialTheme.colorScheme.background)
-            .padding(20.dp)
+            .safeDrawingPadding()
+            .padding(horizontal = 20.dp, vertical = 10.dp)
     ) {
-        OnboardingTopbar(
-            onSkip = {}
-        )
-        Spacer(modifier = Modifier.height(20.dp))
-        HorizontalPager (
-            verticalAlignment = Alignment.Top,
-            state = pagerState,
+        Column(
+            verticalArrangement = Arrangement.Top,
+            horizontalAlignment = Alignment.Start,
             modifier = Modifier
+                .verticalScroll(scrollState)
                 .fillMaxWidth()
-                .wrapContentHeight()
-        ) { page ->
-            OnboardingContent(
-                modifier = Modifier,
-                page = pages[page]
+                .background(MaterialTheme.colorScheme.background)
+        ) {
+            OnboardingTopbar(
+                onSkip = {}
             )
+            Spacer(modifier = Modifier.height(20.dp))
+            HorizontalPager (
+                verticalAlignment = Alignment.Top,
+                state = pagerState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .wrapContentHeight()
+            ) { page ->
+                OnboardingContent(
+                    modifier = Modifier,
+                    page = pages[page]
+                )
+            }
+            Spacer(modifier = Modifier.height(20.dp))
+            // Page indicator
+            PageIndicator(
+                pageCount = pages.size,
+                currentPage = pagerState.currentPage,
+                modifier = Modifier.padding(
+                    bottom = 20.dp
+                )
+            )
+
+
         }
-        Spacer(modifier = Modifier.height(20.dp))
-        // Page indicator
-        PageIndicator(
-            pageCount = pages.size,
-            currentPage = pagerState.currentPage,
-            modifier = Modifier.padding(
-                bottom = 20.dp
-            )
-        )
         Spacer(modifier = Modifier.weight(1f))
         PrimaryButton(text = "Next", modifier = Modifier.fillMaxWidth(), onClick = {
             coroutineScope.launch {
@@ -93,7 +104,6 @@ fun OnboardingScreen() {
                 )
             }
         })
-
     }
 
 }
