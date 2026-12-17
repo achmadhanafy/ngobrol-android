@@ -13,7 +13,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -35,6 +37,7 @@ fun RegisterScreen(
     val scrollState = rememberScrollState()
 
     Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .safeDrawingPadding()
             .padding(horizontal = 20.dp, vertical = 10.dp)
@@ -92,11 +95,17 @@ fun RegisterScreen(
             text = "Create Account",
             onClick = {}
         )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(text = "Already have an account?")
+            TextButton(onClick = {}) {
+                Text(text = "Login", fontWeight = FontWeight.SemiBold)
+            }
+        }
     }
 
 }
 
-@Preview(showBackground = true, showSystemUi = true)
+@Preview(showBackground = true)
 @Composable
 private fun RegisterScreenPreview() {
     NgobrolTheme() {
@@ -111,5 +120,6 @@ private fun RegisterScreenPreview() {
             onPasswordChanged = {},
             onCheckedChanged = {}
         )
+
     }
 }
